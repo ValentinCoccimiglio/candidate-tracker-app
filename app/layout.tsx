@@ -1,9 +1,11 @@
 import "./globals.css";
-import Link from "next/link";
+import Navigation from "./components/navigation";
+import { LanguageProvider } from "./i18n/language-provider";
+import { translations } from "./i18n/translations";
 
 export const metadata = {
-  title: "Candidate Tracker",
-  description: "Day 6 project",
+  title: translations.es.appTitle,
+  description: translations.es.description,
 };
 
 export default function RootLayout({
@@ -12,14 +14,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="es">
       <body>
-        <nav>
-          <Link href="/">Home</Link>
-          <Link href="/candidates">Candidates</Link>
-        </nav>
-
-        {children}
+        <LanguageProvider>
+          <Navigation />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

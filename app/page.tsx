@@ -1,8 +1,13 @@
+"use client";
+
+import { useLanguage } from "./i18n/language-provider";
+
 export default function Home() {
+  const { t } = useLanguage();
   return (
     <main>
-      <h1>Candidate Tracker App</h1>
-      <p>Recruitment workflow system built with Next.js + TypeScript</p>
+      <h1>{t.appTitle}</h1>
+      <p>{t.description}</p>
     </main>
   );
 }
